@@ -1,0 +1,272 @@
+1796192272: mosquitto version 2.1.4 starting
+1796192272: Config loaded from /mosquitto/config/mosquitto.conf.
+1796192272: Bridge support available.
+1796192272: Persistence support available.
+1796192272: TLS support available.
+1796192272: TLS-PSK support available.
+1796192272: Websockets support available.
+1796192272: Opening ipv4 listen socket on port 1883.
+1796192272: Opening ipv6 listen socket on port 1883.
+1796192272: mosquitto version 2.1.4 running
+1796194072: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1796194944: mosquitto version 2.1.4 terminating
+1796194944: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1796195106: mosquitto version 2.1.4 starting
+1796195106: Config loaded from /mosquitto/config/mosquitto.conf.
+1796195106: Bridge support available.
+1796195106: Persistence support available.
+1796195106: TLS support available.
+1796195106: TLS-PSK support available.
+1796195106: Websockets support available.
+1796195106: Opening ipv4 listen socket on port 1883.
+1796195106: Opening ipv6 listen socket on port 1883.
+1796195106: mosquitto version 2.1.4 running
+1796196907: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1796197267: New connection from 172.18.0.1:42562 on port 1883.
+1796197267: New client connected from 172.18.0.1:42562 as auto-225D1A68-DECE-283D-43DB-865E805D61AE (p4, c1, k60).
+1796197293: New connection from 172.18.0.1:52158 on port 1883.
+1796197293: New client connected from 172.18.0.1:52158 as auto-794FFD12-39F8-7503-F789-C8E17184CFA8 (p4, c1, k60).
+1796197421: Client auto-794FFD12-39F8-7503-F789-C8E17184CFA8 [172.18.0.1:52158] disconnected: exceeded timeout.
+1796198708: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1796199701: Client auto-225D1A68-DECE-283D-43DB-865E805D61AE [172.18.0.1:42562] disconnected: connection closed by client.
+1796539595: mosquitto version 2.1.4 starting
+1796539595: Config loaded from /mosquitto/config/mosquitto.conf.
+1796539595: Bridge support available.
+1796539595: Persistence support available.
+1796539595: TLS support available.
+1796539595: TLS-PSK support available.
+1796539595: Websockets support available.
+1796539595: Opening ipv4 listen socket on port 1883.
+1796539595: Opening ipv6 listen socket on port 1883.
+1796539595: mosquitto version 2.1.4 running
+1796541396: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1796543197: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1796544997: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1796546798: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1796548599: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1796550864: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1796551476: mosquitto version 2.1.4 terminating
+1796551476: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1796632744: mosquitto version 2.1.4 starting
+1796632744: Config loaded from /mosquitto/config/mosquitto.conf.
+1796632744: Bridge support available.
+1796632744: Persistence support available.
+1796632744: TLS support available.
+1796632744: TLS-PSK support available.
+1796632744: Websockets support available.
+1796632744: Opening ipv4 listen socket on port 1883.
+1796632744: Opening ipv6 listen socket on port 1883.
+1796632744: mosquitto version 2.1.4 running
+1796633179: New connection from 172.18.0.1:45560 on port 1883.
+1796633179: New client connected from 172.18.0.1:45560 as auto-5EB9DF3E-B47E-D599-FAE0-95F5BA8C3F02 (p4, c1, k60).
+1796633279: New connection from 172.18.0.1:43926 on port 1883.
+1796633279: New client connected from 172.18.0.1:43926 as auto-0494C695-6B38-0967-BE6E-7F6C8493322A (p4, c1, k60).
+1796633408: Client auto-0494C695-6B38-0967-BE6E-7F6C8493322A [172.18.0.1:43926] disconnected: exceeded timeout.
+1796642519: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1796644320: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1796645203: Client auto-5EB9DF3E-B47E-D599-FAE0-95F5BA8C3F02 [172.18.0.1:45560] disconnected: connection closed by client.
+1796646121: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1796647922: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1796649630: New connection from 172.18.0.1:57454 on port 1883.
+1796649630: New client connected from 172.18.0.1:57454 as esp32_lab306_01 (p4, c1, k120).
+1796649723: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1796649831: New connection from 172.18.0.1:47844 on port 1883.
+1796649831: Client esp32_lab306_01 [172.18.0.1:57454] disconnected: session taken over.
+1796649831: New client connected from 172.18.0.1:47844 as esp32_lab306_01 (p4, c1, k120).
+1796649875: New connection from 172.18.0.1:42136 on port 1883.
+1796649875: Client esp32_lab306_01 [172.18.0.1:47844] disconnected: session taken over.
+1796649875: New client connected from 172.18.0.1:42136 as esp32_lab306_01 (p4, c1, k120).
+1796649881: New connection from 172.18.0.1:42150 on port 1883.
+1796649881: Client esp32_lab306_01 [172.18.0.1:42136] disconnected: session taken over.
+1796649881: New client connected from 172.18.0.1:42150 as esp32_lab306_01 (p4, c1, k120).
+1796650560: New connection from 172.18.0.1:55236 on port 1883.
+1796650560: Client esp32_lab306_01 [172.18.0.1:42150] disconnected: session taken over.
+1796650560: New client connected from 172.18.0.1:55236 as esp32_lab306_01 (p4, c1, k120).
+1796650741: New connection from 172.18.0.1:49448 on port 1883.
+1796650741: New client connected from 172.18.0.1:49448 as auto-1E9712C1-4C1A-70FE-9F47-F422FC1919EE (p4, c1, k60).
+1796650753: New connection from 172.18.0.1:49430 on port 1883.
+1796650753: New client connected from 172.18.0.1:49430 as auto-4EAA62D6-17FE-3006-B2FC-469562BA436A (p4, c1, k60).
+1796650869: Client auto-1E9712C1-4C1A-70FE-9F47-F422FC1919EE [172.18.0.1:49448] disconnected: exceeded timeout.
+1796651032: New connection from 172.18.0.1:40970 on port 1883.
+1796651032: Client esp32_lab306_01 [172.18.0.1:55236] disconnected: session taken over.
+1796651032: New client connected from 172.18.0.1:40970 as esp32_lab306_01 (p4, c1, k120).
+1796651131: New connection from 172.18.0.1:47204 on port 1883.
+1796651131: New client connected from 172.18.0.1:47204 as auto-76B82FFD-CFEF-4B64-FF7A-8319BEF68316 (p4, c1, k60).
+1796651259: Client auto-76B82FFD-CFEF-4B64-FF7A-8319BEF68316 [172.18.0.1:47204] disconnected: exceeded timeout.
+1796651468: Client esp32_lab306_01 [172.18.0.1:40970] disconnected: No error information.
+1796651493: New connection from 172.18.0.1:60396 on port 1883.
+1796651493: New client connected from 172.18.0.1:60396 as esp32_lab306_01 (p4, c1, k120).
+1796651523: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1796651525: New connection from 172.18.0.1:36028 on port 1883.
+1796651525: Client esp32_lab306_01 [172.18.0.1:60396] disconnected: session taken over.
+1796651525: New client connected from 172.18.0.1:36028 as esp32_lab306_01 (p4, c1, k120).
+1796651546: New connection from 172.18.0.1:44310 on port 1883.
+1796651546: Client esp32_lab306_01 [172.18.0.1:36028] disconnected: session taken over.
+1796651546: New client connected from 172.18.0.1:44310 as esp32_lab306_01 (p4, c1, k120).
+1796651568: New connection from 172.18.0.1:42180 on port 1883.
+1796651568: Client esp32_lab306_01 [172.18.0.1:44310] disconnected: session taken over.
+1796651568: New client connected from 172.18.0.1:42180 as esp32_lab306_01 (p4, c1, k120).
+1796652067: Client auto-4EAA62D6-17FE-3006-B2FC-469562BA436A [172.18.0.1:49430] disconnected: connection closed by client.
+1796653324: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1796653521: Client esp32_lab306_01 [172.18.0.1:42180] disconnected: No error information.
+1796653546: New connection from 172.18.0.1:59942 on port 1883.
+1796653546: New client connected from 172.18.0.1:59942 as esp32_lab306_01 (p4, c1, k120).
+1796654351: Client esp32_lab306_01 [172.18.0.1:59942] disconnected: No error information.
+1796654376: New connection from 172.18.0.1:44926 on port 1883.
+1796654376: New client connected from 172.18.0.1:44926 as esp32_lab306_01 (p4, c1, k120).
+1796655125: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1796656299: Client esp32_lab306_01 [172.18.0.1:44926] disconnected: No error information.
+1796656314: New connection from 172.18.0.1:37028 on port 1883.
+1796656314: New client connected from 172.18.0.1:37028 as esp32_lab306_01 (p4, c1, k120).
+1796656926: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1796657192: mosquitto version 2.1.4 terminating
+1796657192: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1796695014: mosquitto version 2.1.4 starting
+1796695014: Config loaded from /mosquitto/config/mosquitto.conf.
+1796695014: Bridge support available.
+1796695014: Persistence support available.
+1796695014: TLS support available.
+1796695014: TLS-PSK support available.
+1796695014: Websockets support available.
+1796695014: Opening ipv4 listen socket on port 1883.
+1796695014: Opening ipv6 listen socket on port 1883.
+1796695014: mosquitto version 2.1.4 running
+1796696815: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1796698616: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1796698738: New connection from 172.18.0.1:55928 on port 1883.
+1796698738: New client connected from 172.18.0.1:55928 as auto-D0540B7D-C75F-F652-BE40-2AF9DDF7AAF4 (p4, c1, k60).
+1796700417: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1796702218: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1796711606: mosquitto version 2.1.4 starting
+1796711606: Config loaded from /mosquitto/config/mosquitto.conf.
+1796711606: Bridge support available.
+1796711606: Persistence support available.
+1796711606: TLS support available.
+1796711606: TLS-PSK support available.
+1796711606: Websockets support available.
+1796711606: Opening ipv4 listen socket on port 1883.
+1796711606: Opening ipv6 listen socket on port 1883.
+1796711606: mosquitto version 2.1.4 running
+1796711609: New connection from 172.18.0.1:56722 on port 1883.
+1796711609: New client connected from 172.18.0.1:56722 as auto-361E0931-2876-D522-2F1C-E0E418A32235 (p4, c1, k60).
+1796713147: New connection from 172.18.0.1:44946 on port 1883.
+1796713147: New client connected from 172.18.0.1:44946 as esp32_lab306_01 (p4, c1, k120).
+1796713305: Client esp32_lab306_01 [172.18.0.1:44946] disconnected: connection closed by client.
+1796713305: New connection from 172.18.0.1:39336 on port 1883.
+1796713305: New client connected from 172.18.0.1:39336 as esp32_lab306_01 (p4, c1, k120).
+1796713330: New connection from 172.18.0.1:48676 on port 1883.
+1796713330: Client esp32_lab306_01 [172.18.0.1:39336] disconnected: session taken over.
+1796713330: New client connected from 172.18.0.1:48676 as esp32_lab306_01 (p4, c1, k120).
+1796713393: New connection from 172.18.0.1:59612 on port 1883.
+1796713393: Client esp32_lab306_01 [172.18.0.1:48676] disconnected: session taken over.
+1796713393: New client connected from 172.18.0.1:59612 as esp32_lab306_01 (p4, c1, k120).
+1796713406: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1796713439: New connection from 172.18.0.1:50166 on port 1883.
+1796713439: Client esp32_lab306_01 [172.18.0.1:59612] disconnected: session taken over.
+1796713439: New client connected from 172.18.0.1:50166 as esp32_lab306_01 (p4, c1, k120).
+1796713471: New connection from 172.18.0.1:47816 on port 1883.
+1796713471: Client esp32_lab306_01 [172.18.0.1:50166] disconnected: session taken over.
+1796713471: New client connected from 172.18.0.1:47816 as esp32_lab306_01 (p4, c1, k120).
+1796713505: New connection from 172.18.0.1:42976 on port 1883.
+1796713505: Client esp32_lab306_01 [172.18.0.1:47816] disconnected: session taken over.
+1796713505: New client connected from 172.18.0.1:42976 as esp32_lab306_01 (p4, c1, k120).
+1796713768: New connection from 172.18.0.1:36840 on port 1883.
+1796713768: Client esp32_lab306_01 [172.18.0.1:42976] disconnected: session taken over.
+1796713768: New client connected from 172.18.0.1:36840 as esp32_lab306_01 (p4, c1, k120).
+1796713831: New connection from 172.18.0.1:40296 on port 1883.
+1796713835: New connection from 172.18.0.1:40306 on port 1883.
+1796713835: Client esp32_lab306_01 [172.18.0.1:36840] disconnected: session taken over.
+1796713835: New client connected from 172.18.0.1:40306 as esp32_lab306_01 (p4, c1, k120).
+1796713854: Client esp32_lab306_01 [172.18.0.1:40306] disconnected: connection closed by client.
+1796713861: Client 172.18.0.1 [172.18.0.1:40296] disconnected: exceeded timeout.
+1796713912: New connection from 172.18.0.1:55108 on port 1883.
+1796713912: New client connected from 172.18.0.1:55108 as esp32_lab306_01 (p4, c1, k120).
+1796713920: New connection from 172.18.0.1:50614 on port 1883.
+1796713920: Client esp32_lab306_01 [172.18.0.1:55108] disconnected: session taken over.
+1796713920: New client connected from 172.18.0.1:50614 as esp32_lab306_01 (p4, c1, k120).
+1796713937: New connection from 172.18.0.1:47672 on port 1883.
+1796713937: Client esp32_lab306_01 [172.18.0.1:50614] disconnected: session taken over.
+1796713937: New client connected from 172.18.0.1:47672 as esp32_lab306_01 (p4, c1, k120).
+1796713988: Client esp32_lab306_01 [172.18.0.1:47672] disconnected: connection closed by client.
+1796714272: New connection from 172.18.0.1:44728 on port 1883.
+1796714272: New client connected from 172.18.0.1:44728 as esp32_lab306_01 (p4, c1, k120).
+1796714285: New connection from 172.18.0.1:55658 on port 1883.
+1796714285: Client esp32_lab306_01 [172.18.0.1:44728] disconnected: session taken over.
+1796714285: New client connected from 172.18.0.1:55658 as esp32_lab306_01 (p4, c1, k120).
+1796714295: New connection from 172.18.0.1:56302 on port 1883.
+1796714295: Client esp32_lab306_01 [172.18.0.1:55658] disconnected: session taken over.
+1796714295: New client connected from 172.18.0.1:56302 as esp32_lab306_01 (p4, c1, k120).
+1796714300: New connection from 172.18.0.1:60360 on port 1883.
+1796714300: Client esp32_lab306_01 [172.18.0.1:56302] disconnected: session taken over.
+1796714300: New client connected from 172.18.0.1:60360 as esp32_lab306_01 (p4, c1, k120).
+1796714311: New connection from 172.18.0.1:56422 on port 1883.
+1796714311: Client esp32_lab306_01 [172.18.0.1:60360] disconnected: session taken over.
+1796714311: New client connected from 172.18.0.1:56422 as esp32_lab306_01 (p4, c1, k120).
+1796714326: New connection from 172.18.0.1:51998 on port 1883.
+1796714326: Client esp32_lab306_01 [172.18.0.1:56422] disconnected: session taken over.
+1796714326: New client connected from 172.18.0.1:51998 as esp32_lab306_01 (p4, c1, k120).
+1796714332: New connection from 172.18.0.1:34984 on port 1883.
+1796714332: Client esp32_lab306_01 [172.18.0.1:51998] disconnected: session taken over.
+1796714332: New client connected from 172.18.0.1:34984 as esp32_lab306_01 (p4, c1, k120).
+1796714410: New connection from 172.18.0.1:46588 on port 1883.
+1796714410: Client esp32_lab306_01 [172.18.0.1:34984] disconnected: session taken over.
+1796714410: New client connected from 172.18.0.1:46588 as esp32_lab306_01 (p4, c1, k120).
+1796714426: New connection from 172.18.0.1:37810 on port 1883.
+1796714426: Client esp32_lab306_01 [172.18.0.1:46588] disconnected: session taken over.
+1796714426: New client connected from 172.18.0.1:37810 as esp32_lab306_01 (p4, c1, k120).
+1796714433: New connection from 172.18.0.1:40264 on port 1883.
+1796714433: Client esp32_lab306_01 [172.18.0.1:37810] disconnected: session taken over.
+1796714433: New client connected from 172.18.0.1:40264 as esp32_lab306_01 (p4, c1, k120).
+1796714453: New connection from 172.18.0.1:36978 on port 1883.
+1796714453: Client esp32_lab306_01 [172.18.0.1:40264] disconnected: session taken over.
+1796714453: New client connected from 172.18.0.1:36978 as esp32_lab306_01 (p4, c1, k120).
+1796714469: New connection from 172.18.0.1:37502 on port 1883.
+1796714469: Client esp32_lab306_01 [172.18.0.1:36978] disconnected: session taken over.
+1796714469: New client connected from 172.18.0.1:37502 as esp32_lab306_01 (p4, c1, k120).
+1796714496: New connection from 172.18.0.1:55480 on port 1883.
+1796714499: New connection from 172.18.0.1:37600 on port 1883.
+1796714500: New connection from 172.18.0.1:37614 on port 1883.
+1796714500: Client esp32_lab306_01 [172.18.0.1:37502] disconnected: session taken over.
+1796714500: New client connected from 172.18.0.1:37614 as esp32_lab306_01 (p4, c1, k120).
+1796714508: New connection from 172.18.0.1:37618 on port 1883.
+1796714508: Client esp32_lab306_01 [172.18.0.1:37614] disconnected: session taken over.
+1796714508: New client connected from 172.18.0.1:37618 as esp32_lab306_01 (p4, c1, k120).
+1796714511: Client 172.18.0.1 [172.18.0.1:55480] disconnected: connection closed by client.
+1796714514: Client 172.18.0.1 [172.18.0.1:37600] disconnected: connection closed by client.
+1796714526: New connection from 172.18.0.1:50964 on port 1883.
+1796714529: New connection from 172.18.0.1:35932 on port 1883.
+1796714533: New connection from 172.18.0.1:35938 on port 1883.
+1796714537: New connection from 172.18.0.1:35948 on port 1883.
+1796714537: Client esp32_lab306_01 [172.18.0.1:37618] disconnected: session taken over.
+1796714537: New client connected from 172.18.0.1:35948 as esp32_lab306_01 (p4, c1, k120).
+1796714547: New connection from 172.18.0.1:56124 on port 1883.
+1796714547: Client esp32_lab306_01 [172.18.0.1:35948] disconnected: session taken over.
+1796714547: New client connected from 172.18.0.1:56124 as esp32_lab306_01 (p4, c1, k120).
+1796714548: Client 172.18.0.1 [172.18.0.1:35938] disconnected: connection closed by client.
+1796714556: Client 172.18.0.1 [172.18.0.1:50964] disconnected: exceeded timeout.
+1796714559: Client 172.18.0.1 [172.18.0.1:35932] disconnected: exceeded timeout.
+1796714583: New connection from 172.18.0.1:53506 on port 1883.
+1796714583: Client esp32_lab306_01 [172.18.0.1:56124] disconnected: session taken over.
+1796714583: New client connected from 172.18.0.1:53506 as esp32_lab306_01 (p4, c1, k120).
+1796714658: New connection from 172.18.0.1:50630 on port 1883.
+1796714658: Client esp32_lab306_01 [172.18.0.1:53506] disconnected: session taken over.
+1796714658: New client connected from 172.18.0.1:50630 as esp32_lab306_01 (p4, c1, k120).
+1796714664: New connection from 172.18.0.1:59896 on port 1883.
+1796714664: Client esp32_lab306_01 [172.18.0.1:50630] disconnected: session taken over.
+1796714664: New client connected from 172.18.0.1:59896 as esp32_lab306_01 (p4, c1, k120).
+1796714770: New connection from 172.18.0.1:43554 on port 1883.
+1796714770: Client esp32_lab306_01 [172.18.0.1:59896] disconnected: session taken over.
+1796714770: New client connected from 172.18.0.1:43554 as esp32_lab306_01 (p4, c1, k120).
+1796714781: New connection from 172.18.0.1:46522 on port 1883.
+1796714781: Client esp32_lab306_01 [172.18.0.1:43554] disconnected: session taken over.
+1796714781: New client connected from 172.18.0.1:46522 as esp32_lab306_01 (p4, c1, k120).
+1796714809: Client esp32_lab306_01 [172.18.0.1:46522] disconnected: connection closed by client.
+1796714830: New connection from 172.18.0.1:59500 on port 1883.
+1796714830: New client connected from 172.18.0.1:59500 as esp32_lab306_01 (p4, c1, k120).
+1796714849: Client esp32_lab306_01 [172.18.0.1:59500] disconnected: connection closed by client.
+1796714950: New connection from 172.18.0.1:32954 on port 1883.
+1796714950: New client connected from 172.18.0.1:32954 as esp32_lab306_01 (p4, c1, k120).
+1796715100: Client esp32_lab306_01 [172.18.0.1:32954] disconnected: connection closed by client.
+1796715207: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1796715820: mosquitto version 2.1.4 terminating
+1796715820: Saving in-memory database to /mosquitto/data//mosquitto.db.
