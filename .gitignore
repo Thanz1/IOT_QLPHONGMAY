@@ -8,17 +8,25 @@ token*.txt
 *token*
 *secret*
 
-# Môi trường ảo & build
+# File log nội bộ
+*.log
+logs/
+
+# Môi trường ảo & cache Python
 venv_nckh/
 __pycache__/
 *.pyc
+
+# Build & cấu hình cục bộ ESP-IDF / firmware
 build/
 sdkconfig
 sdkconfig.old
 
-# SQLite local buffer
+# Cơ sở dữ liệu SQLite cục bộ
 *.db
 *.sqlite
 *.sqlite3
 
+# Thư mục tài liệu & cấu hình IDE cục bộ
+các file tài liệu/
 .vscode/
