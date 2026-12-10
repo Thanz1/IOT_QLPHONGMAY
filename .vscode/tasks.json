@@ -3,20 +3,35 @@
   "tasks": [
     {
       "label": "ON: Khoi dong he thong IoT",
-      "type": "shell",
-      "command": "powershell -ExecutionPolicy Bypass -File E:\\NCKH\\start_all.ps1",
+      "type": "process",
+      "command": "powershell",
+      "args": [
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "${workspaceFolder}\\run_project.ps1",
+        "-Mode",
+        "all"
+      ],
       "presentation": {
         "reveal": "silent",
         "panel": "shared"
-      },
-      "runOptions": {
-        "runOn": "folderOpen"
       }
     },
     {
       "label": "OFF: Tat he thong IoT",
-      "type": "shell",
-      "command": "powershell -ExecutionPolicy Bypass -File E:\\NCKH\\stop_all.ps1",
+      "type": "process",
+      "command": "powershell",
+      "args": [
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "${workspaceFolder}\\run_project.ps1",
+        "-Mode",
+        "stop"
+      ],
       "presentation": {
         "reveal": "always",
         "panel": "shared"

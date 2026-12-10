@@ -4,8 +4,8 @@
 #include "driver/gpio.h"
 
 // 1. Thông số mạng Wi-Fi 2.4GHz & Edge Gateway (đã điền theo ipconfig của bạn)
-#define WIFI_SSID               "tenwwifi"
-#define WIFI_PASS               "mk"
+#define WIFI_SSID               "kinggu"
+#define WIFI_PASS               "toiyeuvn"
 #define MQTT_BROKER_URI         "mqtt://192.168.1.6:1883"
 
 // 2. Định danh Node & Topic khớp với edge_service.py (lab/+/sensors)

@@ -2,12 +2,15 @@
 import json
 import csv
 import io
+from pathlib import Path
 from fastapi import FastAPI
-from fastapi.responses import HTMLResponse, StreamingResponse
+from fastapi.responses import HTMLResponse, StreamingResponse, JSONResponse
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 from dotenv import load_dotenv
 from influxdb_client import InfluxDBClient
+
+BASE_DIR = Path(__file__).resolve().parent
 
 load_dotenv(r"E:\NCKH\edge_gateway\.env")
 
@@ -16,8 +19,8 @@ INFLUX_TOKEN = os.getenv("INFLUX_TOKEN")
 INFLUX_ORG = os.getenv("INFLUX_ORG")
 INFLUX_BUCKET = os.getenv("INFLUX_BUCKET", "lab_monitoring")
 
-DEVICES_FILE = r"E:\NCKH\web_dashboard\devices.json"
-CONFIG_FILE = r"E:\NCKH\web_dashboard\config.json"
+DEVICES_FILE = str(BASE_DIR / "devices.json")
+CONFIG_FILE = str(BASE_DIR / "config.json")
 
 app = FastAPI(title="Multi-Device Edge-Cloud Manager")
 app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"])
@@ -25,34 +28,56 @@ app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], all
 client = InfluxDBClient(url=INFLUX_URL, token=INFLUX_TOKEN, org=INFLUX_ORG)
 query_api = client.query_api()
 
+
 def load_json(path, default):
     if os.path.exists(path):
         with open(path, "r", encoding="utf-8") as f:
             return json.load(f)
     return default
 
+
 def save_json(path, data):
     with open(path, "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, indent=2)
+
+
+def resolve_index_file() -> Path:
+    direct_path = BASE_DIR / "index.html"
+    if direct_path.is_file():
+        return direct_path
+
+    template_path = BASE_DIR / "templates" / "index.html"
+    if template_path.is_file():
+        return template_path
+
+    raise FileNotFoundError(f"Khong tim thay index.html tai {direct_path} hoac {template_path}")
+
 
 class ThresholdConfig(BaseModel):
     temp_max: float
     hum_max: float
     co2_max: float
 
+
 class DeviceRegister(BaseModel):
     node_id: str
     display_name: str
     location: str = ""
 
+
 @app.get("/", response_class=HTMLResponse)
 def serve_dashboard():
-    with open("index.html", "r", encoding="utf-8") as f:
-        return f.read()
+    try:
+        index_path = resolve_index_file()
+        return HTMLResponse(content=index_path.read_text(encoding="utf-8"), status_code=200)
+    except Exception as exc:
+        return JSONResponse(status_code=500, content={"error": str(exc)})
+
 
 @app.get("/api/config")
 def get_config():
     return load_json(CONFIG_FILE, {"temp_max": 30.0, "hum_max": 75.0, "co2_max": 1000.0})
+
 
 @app.post("/api/config")
 def update_config(cfg: ThresholdConfig):
@@ -60,9 +85,11 @@ def update_config(cfg: ThresholdConfig):
     save_json(CONFIG_FILE, data)
     return {"status": "updated", "config": data}
 
+
 @app.get("/api/devices")
 def get_devices():
     return load_json(DEVICES_FILE, {})
+
 
 @app.post("/api/devices")
 def register_device(dev: DeviceRegister):
@@ -74,6 +101,7 @@ def register_device(dev: DeviceRegister):
     save_json(DEVICES_FILE, devices)
     return {"status": "registered", "devices": devices}
 
+
 @app.delete("/api/devices/{node_id}")
 def delete_device(node_id: str):
     devices = load_json(DEVICES_FILE, {})
@@ -81,6 +109,7 @@ def delete_device(node_id: str):
         del devices[node_id]
         save_json(DEVICES_FILE, devices)
     return {"status": "deleted", "devices": devices}
+
 
 @app.get("/api/history")
 def get_history(minutes: int = 30, node_id: str = "ALL"):
@@ -114,11 +143,15 @@ def get_history(minutes: int = 30, node_id: str = "ALL"):
             })
     return records
 
+
 @app.get("/api/export-csv")
 def export_csv(minutes: int = 60, node_id: str = "ALL"):
     data = get_history(minutes, node_id)
     output = io.StringIO()
-    writer = csv.DictWriter(output, fieldnames=["full_time", "node_id", "device_name", "temperature", "humidity", "co2_level", "edge_latency_ms", "alert_status"])
+    writer = csv.DictWriter(
+        output,
+        fieldnames=["full_time", "node_id", "device_name", "temperature", "humidity", "co2_level", "edge_latency_ms", "alert_status"]
+    )
     writer.writeheader()
     writer.writerows(data)
     output.seek(0)
