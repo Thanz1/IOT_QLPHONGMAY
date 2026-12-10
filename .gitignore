@@ -1,0 +1,24 @@
+# Biến môi trường & file chứa token/bí mật
+.env
+.env.*
+!.env.example
+edge_gateway/.env
+web_dashboard/.env
+token*.txt
+*token*
+*secret*
+
+# Môi trường ảo & build
+venv_nckh/
+__pycache__/
+*.pyc
+build/
+sdkconfig
+sdkconfig.old
+
+# SQLite local buffer
+*.db
+*.sqlite
+*.sqlite3
+
+.vscode/
