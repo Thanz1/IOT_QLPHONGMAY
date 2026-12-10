@@ -44,5 +44,5 @@
 * Tạo hai script tự động hóa ở thư mục gốc: `start_all.ps1` (khởi động tuần tự Docker Mosquitto, `edge_service.py`, `sync_worker.py` và Web Dashboard) và `stop_all.ps1` (dừng gọn toàn bộ tiến trình nền).
 * Tạo và hoàn thiện `.gitignore` để loại trừ tệp chứa biến môi trường nhạy cảm (`.env`), tệp log (`*.log`), cơ sở dữ liệu cục bộ (`*.db`), thư mục môi trường ảo (`venv_nckh/`) và sản phẩm biên dịch (`build/`, `sdkconfig`).
 * Chạy kiểm thử thông tuyến từ mạch ESP32-S3 → Edge Gateway (SQLite) → InfluxDB Cloud và kiểm tra phục hồi dữ liệu sau khi khôi phục kết nối mạng.
-
+### Ngày 10/10/2026 - chỉnh lại khởi động dự án bằng 1 file duy nhất tên run_project.ps1
 Video demo: 
