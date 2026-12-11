@@ -62,11 +62,22 @@ pip install -r requirements.txt
 
 ### 2. Khởi động hệ thống bằng script hoặc từng dịch vụ
 
-Cách nhanh (trên Windows):
-* Khởi động toàn bộ hệ thống: .\start_all.ps1
-* Dừng toàn bộ hệ thống: .\stop_all.ps1
+Cách nhanh (trên Windows, chạy từ thư mục gốc dự án qua `run_project.ps1`):
+* Khởi động toàn bộ hệ thống (Mosquitto Docker + Edge Service + Sync Worker + Web Dashboard):
+  .\run_project.ps1
+  (hoặc .\run_project.ps1 -Mode all)
+* Khởi động toàn bộ hệ thống kèm trình giả lập cảm biến chạy nền:
+  .\run_project.ps1 -IncludeSim
+* Chỉ chạy tầng Gateway (Mosquitto Docker + edge_service.py + sync_worker.py):
+  .\run_project.ps1 -Mode gateway
+* Chỉ chạy Web Dashboard (FastAPI/Uvicorn trên cổng 8000):
+  .\run_project.ps1 -Mode web
+* Chạy bộ giả lập cảm biến trên terminal hiện tại:
+  .\run_project.ps1 -Mode sim
+* Dừng toàn bộ tiến trình Python của dự án và hạ Docker Compose:
+  .\run_project.ps1 -Mode stop
 
-Cách chạy từng thành phần theo thứ tự:
+Cách chạy từng thành phần theo thứ tự (khi cần chạy thủ công):
 1. Khởi động Mosquitto MQTT Broker qua Docker:
    cd edge_gateway
    docker compose up -d
@@ -138,13 +149,12 @@ IOT_QLPHONGMAY/
 ├── .gitignore               # Loại trừ tệp nhạy cảm, log, DB, môi trường ảo và sản phẩm build
 ├── AI_USE.md                # Khai báo mức độ sử dụng công cụ AI trong dự án
 ├── README.md                # Tài liệu hướng dẫn cài đặt và vận hành
-├── start_all.ps1            # Script khởi động nhanh toàn hệ thống trên Windows
-└── stop_all.ps1             # Script dừng toàn hệ thống trên Windows
+└── run_project.ps1          # Script khởi động và dừng toàn bộ hệ thống trên Windows
 
 ## Thành viên và phần việc
 
 | Thành viên | MSSV | Vai trò và phần việc phụ trách |
 | :--- | :--- | :--- |
 | Vũ Trường Thành | 2324802010348 | Thiết kế kiến trúc 4 tầng Edge–Cloud; phát triển firmware ESP32-S3 (ESP-IDF v5.5.5: đọc cảm biến DHT22 GPIO 6, điều khiển LED cảnh báo GPIO 2, kết nối Wi-Fi/MQTT tự phục hồi, chuẩn hóa bản tin JSON); thiết lập bảo mật, CI/CD và tài liệu dự án. |
-| Lê Thế Tuấn | (Điền MSSV) | Phát triển Web Dashboard (web_dashboard/app.py với FastAPI và Chart.js); xây dựng tính năng quản lý danh sách thiết bị, cấu hình ngưỡng cảnh báo động, lọc dữ liệu theo thời gian và xuất báo cáo CSV. |
-| Trương Thành Lắm | (Điền MSSV) | Triển khai tầng Edge Gateway (Mosquitto MQTT Broker qua Docker cổng 1883, edge_service.py xử lý cảnh báo cục bộ < 1 ms, cơ chế Store-and-Forward với SQLite edge_buffer.db, sync_worker.py đồng bộ InfluxDB Cloud); cấu hình Grafana Cloud và kịch bản kiểm thử. |
+| Lê Thế Tuấn | (2324802010392) | Phát triển Web Dashboard (web_dashboard/app.py với FastAPI và Chart.js); xây dựng tính năng quản lý danh sách thiết bị, cấu hình ngưỡng cảnh báo động, lọc dữ liệu theo thời gian và xuất báo cáo CSV. |
+| Trương Thành Lắm | (2324802010270) | Triển khai tầng Edge Gateway (Mosquitto MQTT Broker qua Docker cổng 1883, edge_service.py xử lý cảnh báo cục bộ < 1 ms, cơ chế Store-and-Forward với SQLite edge_buffer.db, sync_worker.py đồng bộ InfluxDB Cloud); cấu hình Grafana Cloud và kịch bản kiểm thử. |
