@@ -1,48 +1,150 @@
-# Báo cáo Đóng góp Cá nhân — Phần Firmware & Edge Gateway (01/12/2026 – 08/12/2026)
+# Hệ thống Giám sát Môi trường Phòng máy Edge–Cloud (IOT_QLPHONGMAY)
 
-* **Thành viên thực hiện:** Vũ Trường Thành (MSSV: 2324802010348)
-* **Phạm vi đóng góp:** Thiết kế kiến trúc tổng thể 4 tầng Edge–Cloud; phát triển trọn vẹn tầng **Firmware ESP32-S3** và tầng **Edge Gateway** (MQTT Broker, dịch vụ xử lý biên, lưu đệm SQLite Store-and-Forward, đồng bộ dữ liệu lên InfluxDB Cloud).
+Hệ thống IoT giám sát nhiệt độ, độ ẩm và nồng độ CO2 theo thời gian thực tại các phòng thực hành máy tính. Dữ liệu từ các nút cảm biến ESP32-S3 được truyền qua MQTT về Edge Gateway để xử lý cảnh báo cục bộ độ trễ thấp (dưới 1 ms), lưu đệm chống mất dữ liệu (Store-and-Forward bằng SQLite) khi mất mạng, đồng bộ chọn lọc lên InfluxDB Cloud và hiển thị trực quan qua Web Dashboard cùng Grafana Cloud.
 
-## Chi tiết công việc thực hiện theo từng ngày (01/12/2026 – 08/12/2026)
+## Yêu cầu
 
-### Ngày 01/12/2026 — Khởi tạo cấu trúc dự án Firmware ESP32-S3 & cấu hình phần cứng
-* Mở workspace dự án trên VS Code, tạo cây thư mục `firmware/esp32_s3_lab_node/` và thư mục mã nguồn `firmware/esp32_s3_lab_node/main/`.
-* Tạo tệp cấu hình `firmware/esp32_s3_lab_node/CMakeLists.txt` và `firmware/esp32_s3_lab_node/main/CMakeLists.txt` để khai báo thành phần biên dịch cho ESP-IDF v5.5.5.
-* Tạo tệp `firmware/esp32_s3_lab_node/main/config.h`: định nghĩa chân phần cứng (`DHT_GPIO = GPIO_NUM_6`, `STATUS_LED_GPIO = GPIO_NUM_2`), chu kỳ lập lịch (`SENSOR_READ_INTERVAL_MS = 2000`, `MQTT_PUBLISH_INTERVAL_MS = 5000`, `WIFI_RETRY_INTERVAL_MS = 10000`), định danh thiết bị (`NODE_ID`, `MQTT_TOPIC`) và các ngưỡng cảnh báo cục bộ (`TEMP_WARN_THRESHOLD`, `HUM_WARN_THRESHOLD`, `CO2_RED_PPM`).
+* Phần cứng (tùy chọn khi chạy mô phỏng): Vi điều khiển ESP32-S3, cảm biến DHT22 (GPIO 6), đèn LED cảnh báo cục bộ (GPIO 2).
+* Phần mềm và công cụ:
+  * Python 3.10+ (khuyến nghị Python 3.12)
+  * Docker Desktop và Docker Compose (chạy Mosquitto MQTT Broker cổng 1883)
+  * ESP-IDF v5.5.5 (nếu biên dịch và nạp firmware cho ESP32-S3)
+  * PowerShell (Windows) hoặc Bash
+* Tài khoản đám mây:
+  * InfluxDB Cloud (đã tạo Organization và Bucket lab_monitoring)
+  * Grafana Cloud (để trực quan hóa dữ liệu thời gian thực và theo dõi trạng thái phòng máy)
 
-### Ngày 02/12/2026 — Lập trình kết nối Wi-Fi 2.4 GHz & MQTT Client tự phục hồi
-* Tạo và triển khai các hàm kết nối mạng trong `firmware/esp32_s3_lab_node/main/main.cpp` dựa trên thư viện `esp_wifi` và `mqtt_client` của ESP-IDF.
-* Viết trình xử lý sự kiện Wi-Fi (`wifi_event_handler`) để tự động kết nối lại mỗi 10 giây khi rớt mạng mà không làm treo vòng lặp đọc cảm biến.
-* Cấu hình `esp_mqtt_client_init` kết nối tới Mosquitto Broker (`MQTT_BROKER_URI`), xử lý trạng thái kết nối/ngắt kết nối và kiểm thử truyền thử bản tin lên topic `lab/<node_id>/sensors`.
+## Hướng dẫn tạo và cấu hình API Token InfluxDB Cloud
 
-### Ngày 03/12/2026 — Đọc cảm biến DHT22, lập lịch không chặn & cảnh báo tại chỗ
-* Bổ sung driver đọc cảm biến nhiệt độ, độ ẩm DHT22 trên chân `GPIO 6` và mô hình hóa/đọc giá trị nồng độ CO2 trong `firmware/esp32_s3_lab_node/main/main.cpp`.
-* Cài đặt bộ lập lịch không chặn dùng `esp_timer_get_time()` để tách biệt chu kỳ đọc cảm biến (2 giây/lần) và chu kỳ gửi MQTT (5 giây/lần).
-* Viết hàm đóng gói dữ liệu thành chuỗi JSON chuẩn hóa (`node_id`, `temperature`, `humidity`, `co2`, `status`) và hàm điều khiển đèn LED cảnh báo tại `GPIO 2` sáng/nhấp nháy ngay tại nút cảm biến khi thông số vượt ngưỡng cài đặt.
+### 1. Tạo API Token ở đâu và như thế nào trên InfluxDB Cloud
+1. Đăng nhập vào giao diện web InfluxDB Cloud.
+2. Ở thanh menu bên trái, vào mục Data (Load Data) rồi chọn tab API Tokens.
+3. Bấm nút + Generate API Token rồi chọn Custom API Token.
+4. Nhập phần Description (ví dụ: lab_monitoring).
+5. Tại mục Buckets -> Individual Bucket Names, chọn bucket lab_monitoring và tích chọn cả Read và Write.
+6. Bấm Generate, sau đó copy ngay chuỗi token (chỉ hiển thị đầy đủ một lần lúc tạo). Nếu có token cũ từng bị lộ hoặc không dùng nữa, hãy thu hồi/xóa ngay trong danh sách API Tokens.
 
-### Ngày 04/12/2026 — Dựng tầng Edge Gateway & Mosquitto MQTT Broker bằng Docker
-* Tạo thư mục `edge_gateway/` cùng các thư mục con `edge_gateway/mosquitto/config/`, `edge_gateway/mosquitto/data/`, `edge_gateway/mosquitto/log/`.
-* Tạo tệp `edge_gateway/mosquitto/config/mosquitto.conf` (cấu hình cổng `1883`, lưu log hoạt động) và `edge_gateway/docker-compose.yml` để đóng gói Mosquitto Broker chạy độc lập bằng Docker.
-* Tạo tệp giả lập `experiments/sensor_simulator.py` để phát dữ liệu MQTT giả lập nhiều nút phòng máy, kiểm thử luồng nhận tin từ nút ESP32-S3 về Broker ổn định.
+### 2. Dán token vào đâu
+1. Tạo tệp .env từ tệp mẫu .env.example (hoặc mở tệp .env hiện có trên máy):
+   copy edge_gateway\.env.example edge_gateway\.env
+   (Nếu mã nguồn đọc tệp .env ở thư mục gốc dự án, hãy kiểm tra đường dẫn nạp biến môi trường trong edge_gateway/sync_worker.py và web_dashboard/app.py để đặt/đồng bộ đúng vị trí).
+2. Mở tệp .env, dán token vào dòng INFLUX_TOKEN= và lưu lại (Ctrl + S):
+   INFLUX_URL=https://us-east-1-1.aws.cloud2.influxdata.com
+   INFLUX_ORG=TDMU_NCKH
+   INFLUX_BUCKET=lab_monitoring
+   INFLUX_TOKEN=dan_chuoi_token_moi_cua_ban_vao_day
+3. Lưu ý bảo mật: Không commit tệp .env thật lên GitHub (đã được chặn trong .gitignore). Chỉ đưa tệp .env.example để trống giá trị token lên repo.
 
-### Ngày 05/12/2026 — Phát triển dịch vụ xử lý biên thời gian thực (`edge_service.py`)
-* Tạo tệp `edge_gateway/edge_service.py` sử dụng thư viện `paho-mqtt` đăng ký lắng nghe topic `lab/+/sensors` từ tất cả các nút cảm biến trong phòng máy.
-* Viết logic phân tích dữ liệu JSON, kiểm tra ngưỡng bất thường (nhiệt độ, độ ẩm, CO2) và xuất cảnh báo tức thời ngay tại tầng biên với độ trễ dưới `1 ms` mà không cần chờ phản hồi từ Cloud.
-* Ghi log vận hành chi tiết ra `edge_gateway/edge.log` phục vụ theo dõi trạng thái gói tin nhận được.
+## Cấu hình tên Wi-Fi, mật khẩu và MQTT cho Firmware ESP32-S3
 
-### Ngày 06/12/2026 — Xây dựng cơ chế lưu đệm chống mất dữ liệu Store-and-Forward với SQLite
-* Thiết kế và tích hợp module quản lý cơ sở dữ liệu cục bộ SQLite (`edge_gateway/edge_buffer.db`) trực tiếp trong `edge_gateway/edge_service.py`.
-* Tạo bảng lưu trữ bản ghi cảm biến gồm các trường thời gian, mã thiết bị, giá trị đo, mức cảnh báo và cột cờ trạng thái đồng bộ (`synced = 0` khi mới nhận).
-* Kiểm thử kịch bản ngắt kết nối Internet trên máy Edge Gateway để xác nhận toàn bộ dữ liệu từ ESP32-S3 vẫn được lưu an toàn vào SQLite không thất thoát.
+Mở tệp cấu hình firmware tại:
+firmware/esp32_s3_lab_node/main/config.h
 
-### Ngày 07/12/2026 — Lập trình tiến trình đồng bộ chọn lọc lên InfluxDB Cloud (`sync_worker.py`)
-* Tạo tệp mẫu biến môi trường `.env.example` và `edge_gateway/.env.example` khai báo cấu trúc `INFLUX_URL`, `INFLUX_ORG`, `INFLUX_BUCKET`, `INFLUX_TOKEN`.
-* Tạo tệp `edge_gateway/sync_worker.py` sử dụng `influxdb-client` và `python-dotenv`: định kỳ truy vấn các bản ghi có `synced = 0` trong `edge_buffer.db`, chuyển đổi sang cấu trúc `Point` của InfluxDB và đẩy theo lô (batch) lên bucket `lab_monitoring`.
-* Viết cơ chế cập nhật `synced = 1` sau khi Cloud xác nhận ghi thành công, đồng thời giữ nguyên hàng đợi và tự động thử lại nếu mạng chập chờn; ghi nhật ký đồng bộ vào `edge_gateway/sync.log`.
+Cập nhật các dòng thông số mạng theo môi trường thực tế:
+#define WIFI_SSID               "TEN_WIFI_CUA_BAN"
+#define WIFI_PASS               "MAT_KHAU_WIFI_CUA_BAN"
+#define MQTT_BROKER_URI         "mqtt://192.168.1.6:1883"
 
-### Ngày 08/12/2026 — Tự động hóa khởi chạy toàn hệ thống, dọn dẹp kho mã nguồn & kiểm thử tích hợp
-* Tạo hai script tự động hóa ở thư mục gốc: `start_all.ps1` (khởi động tuần tự Docker Mosquitto, `edge_service.py`, `sync_worker.py` và Web Dashboard) và `stop_all.ps1` (dừng gọn toàn bộ tiến trình nền).
-* Tạo và hoàn thiện `.gitignore` để loại trừ tệp chứa biến môi trường nhạy cảm (`.env`), tệp log (`*.log`), cơ sở dữ liệu cục bộ (`*.db`), thư mục môi trường ảo (`venv_nckh/`) và sản phẩm biên dịch (`build/`, `sdkconfig`).
-* Chạy kiểm thử thông tuyến từ mạch ESP32-S3 → Edge Gateway (SQLite) → InfluxDB Cloud và kiểm tra phục hồi dữ liệu sau khi khôi phục kết nối mạng.
+* WIFI_SSID: Tên mạng Wi-Fi băng tần 2.4 GHz (ESP32-S3 không kết nối được Wi-Fi 5 GHz).
+* WIFI_PASS: Mật khẩu Wi-Fi tương ứng.
+* MQTT_BROKER_URI: Địa chỉ IPv4 của máy đang chạy Edge Gateway / Mosquitto Broker (xem bằng lệnh ipconfig trên máy chạy Edge Gateway, giữ nguyên cổng 1883).
+* Lưu ý: Trước khi đẩy mã nguồn lên kho công khai, hãy đổi lại giá trị mẫu/placeholder (ví dụ "tenwwifi" và "mk") để không lộ thông tin mạng thật.
 
-Video demo: 
+## Cài đặt và chạy hệ thống
+
+### 1. Nhân bản repo, tạo môi trường ảo và cài thư viện Python
+Mở PowerShell tại thư mục làm việc và chạy lần lượt:
+git clone https://github.com/Thanz1/IOT_QLPHONGMAY.git
+cd IOT_QLPHONGMAY
+python -m venv venv_nckh
+.\venv_nckh\Scripts\Activate.ps1
+pip install -r requirements.txt
+
+### 2. Khởi động hệ thống bằng script hoặc từng dịch vụ
+
+Cách nhanh (trên Windows):
+* Khởi động toàn bộ hệ thống: .\start_all.ps1
+* Dừng toàn bộ hệ thống: .\stop_all.ps1
+
+Cách chạy từng thành phần theo thứ tự:
+1. Khởi động Mosquitto MQTT Broker qua Docker:
+   cd edge_gateway
+   docker compose up -d
+   cd ..
+2. Chạy dịch vụ xử lý biên và bộ đệm SQLite:
+   python edge_gateway/edge_service.py
+3. Chạy tiến trình đồng bộ dữ liệu lên InfluxDB Cloud:
+   python edge_gateway/sync_worker.py
+4. Chạy Web Dashboard (FastAPI):
+   uvicorn web_dashboard.app:app --host 0.0.0.0 --port 8000
+5. Chạy bộ giả lập cảm biến (dùng khi kiểm thử không cần cắm mạch ESP32-S3 thật):
+   python experiments/sensor_simulator.py
+
+### 3. Biên dịch và nạp Firmware ESP32-S3 (ESP-IDF v5.5.5)
+Mở terminal môi trường ESP-IDF v5.5.5 tại firmware/esp32_s3_lab_node và chạy:
+idf.py set-target esp32s3
+idf.py build
+idf.py -p COM3 flash monitor
+(Thay COM3 bằng cổng COM thực tế của ESP32-S3 trên máy bạn).
+
+## Địa chỉ truy cập Web Dashboard
+
+Khi Web Dashboard đang chạy ở cổng 8000, mở trình duyệt và truy cập:
+* Trên máy đang chạy server: http://localhost:8000 (hoặc http://127.0.0.1:8000)
+* Trên máy khác cùng mạng nội bộ/phòng máy: http://<IP_MAY_CHU>:8000 (ví dụ http://192.168.1.6:8000, xem IP máy chủ bằng lệnh ipconfig).
+
+## Hướng dẫn kết nối và sử dụng Grafana Cloud
+
+1. Đảm bảo sync_worker.py đã đồng bộ dữ liệu thành công lên bucket lab_monitoring của InfluxDB Cloud.
+2. Đăng nhập vào Grafana Cloud, mở Connections -> Data sources -> chọn Add data source -> chọn InfluxDB.
+3. Cấu hình nguồn dữ liệu InfluxDB:
+   * Query Language: chọn Flux.
+   * URL: nhập địa chỉ InfluxDB Cloud (ví dụ https://us-east-1-1.aws.cloud2.influxdata.com).
+   * Auth: bật/nhập Token của API Token có quyền đọc bucket lab_monitoring.
+   * InfluxDB Details: điền Organization (TDMU_NCKH), Default Bucket (lab_monitoring), sau đó bấm Save & test để kiểm tra kết nối.
+4. Tạo Dashboard trên Grafana Cloud:
+   * Vào Dashboards -> New -> New dashboard -> Add visualization.
+   * Chọn data source InfluxDB vừa tạo, viết truy vấn dữ liệu từ bucket lab_monitoring (theo nhiệt độ, độ ẩm, CO2 và thiết bị/node) rồi chọn kiểu biểu đồ phù hợp.
+   * Nếu repo có tệp cấu hình/dashboard mẫu trong cloud_config/, có thể nhập (Import) JSON từ thư mục đó để dựng nhanh biểu đồ.
+   * Bấm Save dashboard để lưu lại.
+
+## Biến môi trường
+
+Không lưu token hoặc thông tin nhạy cảm trực tiếp trong mã nguồn. Các biến cần khai báo trong tệp .env:
+
+| Biến | Mô tả | Ví dụ |
+| :--- | :--- | :--- |
+| INFLUX_URL | Đường dẫn cụm máy chủ InfluxDB Cloud | https://us-east-1-1.aws.cloud2.influxdata.com |
+| INFLUX_ORG | Tên Organization trên InfluxDB Cloud | TDMU_NCKH |
+| INFLUX_BUCKET | Tên Bucket lưu dữ liệu phòng máy | lab_monitoring |
+| INFLUX_TOKEN | API Token có quyền Read/Write trên bucket | (điền token cá nhân) |
+
+## Chạy test
+
+Chạy bộ kiểm thử tự động từ thư mục gốc dự án:
+pytest -q
+
+## Cấu trúc thư mục
+
+IOT_QLPHONGMAY/
+├── .github/workflows/       # Cấu hình CI tự động chạy test (GitHub Actions)
+├── cloud_config/            # Cấu hình mẫu cho InfluxDB Cloud & Grafana Cloud
+├── edge_gateway/            # Mosquitto Docker, edge_service.py, SQLite buffer, sync_worker.py
+├── experiments/             # Script giả lập cảm biến & kịch bản kiểm thử
+├── firmware/                # Mã nguồn firmware ESP32-S3 (ESP-IDF v5.5.5)
+├── tests/                   # Bộ kiểm thử tự động (pytest)
+├── web_dashboard/           # Giao diện & API quản lý thiết bị (FastAPI + Chart.js)
+├── .env.example             # Mẫu khai báo biến môi trường (không chứa bí mật)
+├── .gitignore               # Loại trừ tệp nhạy cảm, log, DB, môi trường ảo và sản phẩm build
+├── AI_USE.md                # Khai báo mức độ sử dụng công cụ AI trong dự án
+├── README.md                # Tài liệu hướng dẫn cài đặt và vận hành
+├── start_all.ps1            # Script khởi động nhanh toàn hệ thống trên Windows
+└── stop_all.ps1             # Script dừng toàn hệ thống trên Windows
+
+## Thành viên và phần việc
+
+| Thành viên | MSSV | Vai trò và phần việc phụ trách |
+| :--- | :--- | :--- |
+| Vũ Trường Thành | 2324802010348 | Thiết kế kiến trúc 4 tầng Edge–Cloud; phát triển firmware ESP32-S3 (ESP-IDF v5.5.5: đọc cảm biến DHT22 GPIO 6, điều khiển LED cảnh báo GPIO 2, kết nối Wi-Fi/MQTT tự phục hồi, chuẩn hóa bản tin JSON); thiết lập bảo mật, CI/CD và tài liệu dự án. |
+| Lê Thế Tuấn | (Điền MSSV) | Phát triển Web Dashboard (web_dashboard/app.py với FastAPI và Chart.js); xây dựng tính năng quản lý danh sách thiết bị, cấu hình ngưỡng cảnh báo động, lọc dữ liệu theo thời gian và xuất báo cáo CSV. |
+| Trương Thành Lắm | (Điền MSSV) | Triển khai tầng Edge Gateway (Mosquitto MQTT Broker qua Docker cổng 1883, edge_service.py xử lý cảnh báo cục bộ < 1 ms, cơ chế Store-and-Forward với SQLite edge_buffer.db, sync_worker.py đồng bộ InfluxDB Cloud); cấu hình Grafana Cloud và kịch bản kiểm thử. |
