@@ -12,6 +12,7 @@ MQTT_TOPIC = f"lab/{NODE_ID}/sensors"
 
 client = mqtt.Client(mqtt.CallbackAPIVersion.VERSION2)
 client.connect(MQTT_BROKER, MQTT_PORT, 60)
+client.loop_start()  # Process MQTT acknowledgements and keepalive in background.
 
 dem = 0
 print(f"[SIMULATOR] Bat dau gia lap {NODE_ID} gui len {MQTT_TOPIC}...")
@@ -29,6 +30,11 @@ while True:
         "timestamp": datetime.now(timezone.utc).isoformat()
     }
 
-    client.publish(MQTT_TOPIC, json.dumps(payload), qos=1)
-    print(f"[GUI #{dem}] T={payload['temperature']}C | H={payload['humidity']}% | CO2={payload['co2_level']}ppm")
+    info = client.publish(MQTT_TOPIC, json.dumps(payload), qos=1)
+    if info.rc == mqtt.MQTT_ERR_SUCCESS:
+        info.wait_for_publish(timeout=5)
+    if info.is_published():
+        print(f"[GUI #{dem}] T={payload['temperature']}C | H={payload['humidity']}% | CO2={payload['co2_level']}ppm")
+    else:
+        print(f"[MQTT] Ban tin #{dem} chua duoc xac nhan (rc={info.rc})")
     time.sleep(2)
