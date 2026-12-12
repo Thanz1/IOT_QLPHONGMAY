@@ -1,7 +1,7 @@
 import json
 import sqlite3
 import time
-from collections import deque
+from collections import deque, defaultdict
 import paho.mqtt.client as mqtt
 
 MQTT_BROKER = "localhost"
@@ -13,9 +13,7 @@ T_MAX = 30.0
 H_MAX = 75.0
 CO2_THRESHOLD = 1000.0
 
-bo_loc_nhiet = deque(maxlen=3)
-bo_loc_am = deque(maxlen=3)
-bo_loc_co2 = deque(maxlen=3)
+node_filters = defaultdict(lambda: tuple(deque(maxlen=3) for _ in range(3)))
 
 def khoi_tao_db():
     conn = sqlite3.connect(DB_PATH)
@@ -64,6 +62,7 @@ def on_message(client, userdata, msg):
     t_nhan = time.perf_counter()
     try:
         data = json.loads(msg.payload.decode("utf-8"))
+        bo_loc_nhiet, bo_loc_am, bo_loc_co2 = node_filters[data["node_id"]]
         bo_loc_nhiet.append(float(data["temperature"]))
         bo_loc_am.append(float(data["humidity"]))
         bo_loc_co2.append(float(data["co2_level"]))
