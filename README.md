@@ -158,3 +158,25 @@ IOT_QLPHONGMAY/
 | Vũ Trường Thành | 2324802010348 | Thiết kế kiến trúc 4 tầng Edge–Cloud; phát triển firmware ESP32-S3 (ESP-IDF v5.5.5: đọc cảm biến DHT22 GPIO 6, điều khiển LED cảnh báo GPIO 2, kết nối Wi-Fi/MQTT tự phục hồi, chuẩn hóa bản tin JSON); thiết lập bảo mật, CI/CD và tài liệu dự án. |
 | Lê Thế Tuấn | (2324802010392) | Phát triển Web Dashboard (web_dashboard/app.py với FastAPI và Chart.js); xây dựng tính năng quản lý danh sách thiết bị, cấu hình ngưỡng cảnh báo động, lọc dữ liệu theo thời gian và xuất báo cáo CSV. |
 | Trương Thành Lắm | (2324802010270) | Triển khai tầng Edge Gateway (Mosquitto MQTT Broker qua Docker cổng 1883, edge_service.py xử lý cảnh báo cục bộ < 1 ms, cơ chế Store-and-Forward với SQLite edge_buffer.db, sync_worker.py đồng bộ InfluxDB Cloud); cấu hình Grafana Cloud và kịch bản kiểm thử. |
+## Video demo và minh chứng thực nghiệm
+
+### Trương Thành Lắm – MSSV: [2324802010270]
+
+**Phần công việc phụ trách:**
+
+- Triển khai và kiểm thử hệ thống Edge Gateway.
+- Tiếp nhận dữ liệu cảm biến thông qua giao thức MQTT.
+- Xử lý dữ liệu bằng thuật toán trung bình trượt và cảnh báo cục bộ.
+- Lưu đệm dữ liệu bằng SQLite.
+- Đồng bộ dữ liệu lên InfluxDB Cloud theo cơ chế Store-and-Forward.
+- Kiểm thử quá trình vận hành hệ thống bằng dữ liệu cảm biến mô phỏng trên máy tính cá nhân.
+- Khắc phục lỗi nạp cấu hình môi trường khi triển khai hệ thống.
+
+**Kết quả thực nghiệm:**
+
+- Tiếp nhận và xử lý thành công dữ liệu nhiệt độ, độ ẩm và CO₂.
+- Phát hiện và cảnh báo các trường hợp vượt ngưỡng tại Edge.
+- Đồng bộ thành công dữ liệu từ SQLite lên InfluxDB Cloud.
+- Hiển thị dữ liệu và biểu đồ môi trường trên Web Dashboard.
+
+**Video minh chứng:** [Xem video demo của Trương Thành Lắm](https://drive.google.com/file/d/11lBEHGK6U-OYoENiI9XdC1dVXEFbN-pV/view?usp=sharing)
